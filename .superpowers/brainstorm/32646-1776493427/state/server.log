@@ -1,0 +1,11 @@
+{"type":"server-started","port":55455,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:55455","screen_dir":"/Users/shashwatraj/Projects/Simulation/.superpowers/brainstorm/32646-1776493427/content","state_dir":"/Users/shashwatraj/Projects/Simulation/.superpowers/brainstorm/32646-1776493427/state"}
+{"type":"screen-added","file":"/Users/shashwatraj/Projects/Simulation/.superpowers/brainstorm/32646-1776493427/content/visualization-style.html"}
+{"source":"user-event","type":"click","text":"OpenGL / 3D\n    \n    \n      C — 3D Globe (OpenGL)\n      Rotating 3D Earth with glowing population density, animated migration flows. Most impressive visually, significantly more complex to build.","choice":"3d-globe","id":null,"timestamp":1776493784906}
+{"type":"screen-added","file":"/Users/shashwatraj/Projects/Simulation/.superpowers/brainstorm/32646-1776493427/content/interaction-model.html"}
+{"source":"user-event","type":"click","text":"📍 India — Drill Down\n        Pop: 1.84B  TFR: 1.9\n        Districts: 748\n        Age pyramid ▼\n        80+|██\n        60+|█████\n        40+|████████\n        Strata / SES view ▼\n      \n    \n    \n      C — Hybrid (Globe + Drill-Down Panel)\n      Globe shows all countries live. Click any country to open a side panel with district-level maps, age pyramids, strata breakdown, and parameter controls.","choice":"hybrid","id":null,"timestamp":1776493864756}
+{"type":"screen-added","file":"/Users/shashwatraj/Projects/Simulation/.superpowers/brainstorm/32646-1776493427/content/waiting-1.html"}
+{"type":"screen-added","file":"/Users/shashwatraj/Projects/Simulation/.superpowers/brainstorm/32646-1776493427/content/approaches.html"}
+{"type":"screen-added","file":"/Users/shashwatraj/Projects/Simulation/.superpowers/brainstorm/32646-1776493427/content/design-architecture.html"}
+{"type":"screen-added","file":"/Users/shashwatraj/Projects/Simulation/.superpowers/brainstorm/32646-1776493427/content/design-datamodel.html"}
+{"type":"screen-added","file":"/Users/shashwatraj/Projects/Simulation/.superpowers/brainstorm/32646-1776493427/content/design-files.html"}
+{"type":"server-stopped","reason":"idle timeout"}

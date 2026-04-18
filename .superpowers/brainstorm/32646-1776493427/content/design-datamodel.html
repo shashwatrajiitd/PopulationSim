@@ -1,0 +1,79 @@
+<h2>Design — Section 2: Data Model & Parameters</h2>
+<p class="subtitle">What every country carries in memory and what the user can control.</p>
+
+<div class="mockup">
+  <div class="mockup-header">CountryState — per-country struct (195 instances, ODE layer)</div>
+  <div class="mockup-body" style="font-family:monospace;font-size:11px;background:#0d1117;color:#c9d1d9;padding:14px">
+    <div style="color:#ff7b72">struct</div> <div style="color:#ffa657;display:inline">CountryState</div> {
+    <div style="padding-left:16px">
+      <div style="color:#8b949e">// Identity</div>
+      <div><span style="color:#79c0ff">std::string</span> code;       <span style="color:#8b949e">// ISO 3166-1 alpha-3 (e.g. "IND")</span></div>
+      <div><span style="color:#79c0ff">std::string</span> name;</div>
+      <div style="margin-top:6px;color:#8b949e">// Live simulation state (updated each tick)</div>
+      <div><span style="color:#79c0ff">double</span> population;        <span style="color:#8b949e">// N(t) — total headcount</span></div>
+      <div><span style="color:#79c0ff">double</span> birth_rate;        <span style="color:#8b949e">// b — per 1000/year</span></div>
+      <div><span style="color:#79c0ff">double</span> death_rate;        <span style="color:#8b949e">// d — per 1000/year</span></div>
+      <div><span style="color:#79c0ff">double</span> net_migration;     <span style="color:#8b949e">// m — per 1000/year</span></div>
+      <div><span style="color:#79c0ff">double</span> tfr;               <span style="color:#8b949e">// total fertility rate</span></div>
+      <div><span style="color:#79c0ff">double</span> life_expectancy;   <span style="color:#8b949e">// years</span></div>
+      <div><span style="color:#79c0ff">double</span> carrying_capacity; <span style="color:#8b949e">// K — logistic ceiling</span></div>
+      <div><span style="color:#79c0ff">double</span> growth_rate;       <span style="color:#8b949e">// derived: (b-d+m)/1000</span></div>
+      <div style="margin-top:6px;color:#8b949e">// Socio-economic vector E</div>
+      <div><span style="color:#79c0ff">double</span> ses_education;     <span style="color:#8b949e">// 0–1 female education index</span></div>
+      <div><span style="color:#79c0ff">double</span> ses_urbanization;  <span style="color:#8b949e">// 0–1 urban fraction</span></div>
+      <div><span style="color:#79c0ff">double</span> ses_income;        <span style="color:#8b949e">// GDP per capita (USD)</span></div>
+      <div><span style="color:#79c0ff">double</span> ses_healthcare;    <span style="color:#8b949e">// 0–1 healthcare access index</span></div>
+      <div style="margin-top:6px;color:#8b949e">// Globe rendering</div>
+      <div><span style="color:#79c0ff">glm::vec3</span> heatmap_color;  <span style="color:#8b949e">// growth rate → color (green→red)</span></div>
+      <div><span style="color:#79c0ff">std::vector&lt;glm::vec2&gt;</span> boundary_poly; <span style="color:#8b949e">// GeoJSON → lat/lon</span></div>
+      <div style="margin-top:6px;color:#8b949e">// History ring-buffer (last 300 sim-years)</div>
+      <div><span style="color:#79c0ff">std::deque&lt;double&gt;</span> pop_history;</div>
+    </div>
+    };
+  </div>
+</div>
+
+<div class="mockup" style="margin-top:12px">
+  <div class="mockup-header">PDEState — active drill-down country only (Eigen matrices)</div>
+  <div class="mockup-body" style="font-family:monospace;font-size:11px;background:#0d1117;color:#c9d1d9;padding:14px">
+    <div style="color:#ff7b72">struct</div> <div style="color:#ffa657;display:inline">PDEState</div> {
+    <div style="padding-left:16px">
+      <div style="color:#8b949e">// n(a, s, x, t) — age × stratum × district grid</div>
+      <div><span style="color:#79c0ff">Eigen::MatrixXd</span> n;         <span style="color:#8b949e">// [age_bins × (strata × districts)]</span></div>
+      <div><span style="color:#79c0ff">Eigen::VectorXd</span> K_field;   <span style="color:#8b949e">// carrying capacity per district</span></div>
+      <div><span style="color:#79c0ff">Eigen::MatrixXd</span> E_field;   <span style="color:#8b949e">// SES vector per district</span></div>
+      <div><span style="color:#79c0ff">int</span> age_bins   = 101;       <span style="color:#8b949e">// age 0–100</span></div>
+      <div><span style="color:#79c0ff">int</span> n_strata   = 4;         <span style="color:#8b949e">// low/mid/high SES × rural/urban</span></div>
+      <div><span style="color:#79c0ff">int</span> n_districts;            <span style="color:#8b949e">// varies by country</span></div>
+    </div>
+    };
+  </div>
+</div>
+
+<div class="mockup" style="margin-top:12px">
+  <div class="mockup-header">SimParams — user-controlled sliders (ImGui)</div>
+  <div class="mockup-body" style="font-family:monospace;font-size:11px;background:#0d1117;color:#c9d1d9;padding:14px;display:flex;gap:20px">
+    <div style="flex:1">
+      <div style="color:#8b949e;margin-bottom:4px">// Global controls</div>
+      <div>sim_speed    <span style="color:#8b949e">// 1x – 100x (years/sec)</span></div>
+      <div>sim_year     <span style="color:#8b949e">// current sim year</span></div>
+      <div>paused       <span style="color:#8b949e">// bool</span></div>
+      <div style="margin-top:8px;color:#8b949e">// Per-country overrides</div>
+      <div>birth_rate_mod   <span style="color:#8b949e">// multiplier 0.1–3.0</span></div>
+      <div>death_rate_mod   <span style="color:#8b949e">// multiplier 0.1–3.0</span></div>
+      <div>migration_mod    <span style="color:#8b949e">// multiplier 0.0–5.0</span></div>
+    </div>
+    <div style="flex:1">
+      <div style="color:#8b949e;margin-bottom:4px">// Shock events (injected any time)</div>
+      <div><span style="color:#ffa657">ShockType</span> {</div>
+      <div style="padding-left:12px">PANDEMIC,   <span style="color:#8b949e">// ↑ death rate burst</span></div>
+      <div style="padding-left:12px">CONFLICT,   <span style="color:#8b949e">// ↑ deaths + emigration</span></div>
+      <div style="padding-left:12px">POLICY,     <span style="color:#8b949e">// birth rate step change</span></div>
+      <div style="padding-left:12px">TECH_LEAP,  <span style="color:#8b949e">// ↑ carrying capacity K</span></div>
+      <div style="padding-left:12px">FAMINE      <span style="color:#8b949e">// ↓ K + ↑ death rate</span></div>
+      <div>}</div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:16px">Does this data model look complete? Confirm or request changes in the terminal.</p>

@@ -1,0 +1,80 @@
+<h2>How do you interact with the globe?</h2>
+<p class="subtitle">This defines the simulation loop and how countries are selected and compared.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="click-select" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:radial-gradient(circle at 40% 40%,#0a2a6e,#000);min-height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+      <div style="width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a7bd5,#0a1628);box-shadow:0 0 30px rgba(58,123,213,0.4);position:relative;overflow:hidden">
+        <div style="position:absolute;top:28px;left:18px;width:34px;height:24px;background:rgba(60,180,60,0.6);border-radius:50% 30% 40% 20%"></div>
+        <div style="position:absolute;top:22px;left:58px;width:26px;height:38px;background:rgba(255,200,50,0.8);border-radius:20% 40% 30% 50%;box-shadow:0 0 8px rgba(255,200,50,0.8)"></div>
+        <div style="position:absolute;top:55px;left:38px;width:18px;height:14px;background:rgba(60,180,60,0.5);border-radius:40%"></div>
+      </div>
+      <!-- Tooltip -->
+      <div style="position:absolute;top:20px;right:12px;background:rgba(0,0,0,0.85);border:1px solid #58a6ff;border-radius:6px;padding:8px;font-size:10px;color:#ccc;font-family:monospace;width:100px">
+        <div style="color:#58a6ff;font-weight:bold">China 🔍</div>
+        <div>Pop: 1.31B</div>
+        <div>TFR: 1.3</div>
+        <div>Growth: -0.2%</div>
+        <div style="margin-top:4px;color:#f0883e">▶ Click to simulate</div>
+      </div>
+      <div style="position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:9px;color:#58a6ff">Hover → tooltip  |  Click → drill into country</div>
+    </div>
+    <div class="card-body">
+      <h3>A — Click-to-Select</h3>
+      <p>Rotate the globe, hover countries to see live stats, click one to open a full simulation panel. One country at a time, deep dive mode.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="all-live" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:radial-gradient(circle at 40% 40%,#0a2a6e,#000);min-height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+      <div style="width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a7bd5,#0a1628);box-shadow:0 0 30px rgba(58,123,213,0.4);position:relative;overflow:hidden">
+        <!-- All countries pulsing -->
+        <div style="position:absolute;top:28px;left:18px;width:34px;height:24px;background:rgba(255,80,80,0.75);border-radius:50% 30% 40% 20%;box-shadow:0 0 6px rgba(255,80,80,0.8)"></div>
+        <div style="position:absolute;top:22px;left:58px;width:26px;height:38px;background:rgba(255,120,30,0.85);border-radius:20% 40% 30% 50%;box-shadow:0 0 8px rgba(255,120,30,0.8)"></div>
+        <div style="position:absolute;top:55px;left:38px;width:18px;height:14px;background:rgba(255,220,40,0.75);border-radius:40%;box-shadow:0 0 5px rgba(255,220,40,0.7)"></div>
+        <div style="position:absolute;top:60px;left:10px;width:12px;height:10px;background:rgba(100,255,100,0.7);border-radius:40%;box-shadow:0 0 4px rgba(100,255,100,0.7)"></div>
+      </div>
+      <!-- Legend -->
+      <div style="position:absolute;bottom:10px;left:10px;font-size:9px;color:#ccc;font-family:monospace">
+        <div><span style="color:#ff5050">■</span> High growth</div>
+        <div><span style="color:#ff7820">■</span> Moderate</div>
+        <div><span style="color:#ffe028">■</span> Stable</div>
+        <div><span style="color:#64ff64">■</span> Declining</div>
+      </div>
+      <div style="position:absolute;bottom:8px;right:8px;font-size:9px;color:#58a6ff">All ~195 countries live</div>
+    </div>
+    <div class="card-body">
+      <h3>B — All Countries Live</h3>
+      <p>Every country simulates simultaneously, colored by growth rate. Globe rotates, time progresses, all nations evolve in real time. Global macro view.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="hybrid" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:radial-gradient(circle at 40% 40%,#0a2a6e,#000);min-height:190px;display:flex;align-items:center;gap:8px;padding:10px;overflow:hidden">
+      <!-- Mini globe -->
+      <div style="width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a7bd5,#0a1628);flex-shrink:0;position:relative;overflow:hidden">
+        <div style="position:absolute;top:18px;left:10px;width:24px;height:18px;background:rgba(255,80,80,0.75);border-radius:50% 30% 40% 20%"></div>
+        <div style="position:absolute;top:15px;left:40px;width:18px;height:28px;background:rgba(255,150,50,0.8);border-radius:20% 40% 30% 50%"></div>
+      </div>
+      <!-- Detail panel -->
+      <div style="flex:1;background:rgba(0,0,0,0.6);border:1px solid #1e3a5f;border-radius:6px;padding:8px;font-size:9px;color:#ccc;font-family:monospace">
+        <div style="color:#58a6ff;margin-bottom:4px">📍 India — Drill Down</div>
+        <div>Pop: 1.84B  TFR: 1.9</div>
+        <div>Districts: 748</div>
+        <div style="margin-top:4px;color:#aaa">Age pyramid ▼</div>
+        <div style="color:#58a6ff">80+|██</div>
+        <div style="color:#58a6ff">60+|█████</div>
+        <div style="color:#58a6ff">40+|████████</div>
+        <div style="margin-top:4px;color:#f0883e">Strata / SES view ▼</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Hybrid (Globe + Drill-Down Panel)</h3>
+      <p>Globe shows all countries live. Click any country to open a side panel with district-level maps, age pyramids, strata breakdown, and parameter controls.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:16px">Click your preferred interaction model, then confirm in the terminal.</p>

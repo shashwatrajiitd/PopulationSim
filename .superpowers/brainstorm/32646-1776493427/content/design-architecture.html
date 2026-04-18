@@ -1,0 +1,69 @@
+<h2>Design — Section 1: System Architecture</h2>
+<p class="subtitle">Five independent layers, each with a single responsibility. Data flows top-down; events flow bottom-up.</p>
+
+<div class="mockup">
+  <div class="mockup-header">SDS Population Simulator — Architecture</div>
+  <div class="mockup-body" style="font-family:monospace;font-size:12px;padding:16px">
+
+    <!-- External -->
+    <div style="text-align:center;margin-bottom:8px">
+      <div style="display:inline-block;border:1px dashed #58a6ff;border-radius:6px;padding:6px 24px;color:#58a6ff;font-size:11px">
+        🌐 World Bank API &nbsp;|&nbsp; UN Data API &nbsp;|&nbsp; GeoJSON Country Polygons
+      </div>
+    </div>
+    <div style="text-align:center;color:#555;margin-bottom:4px">↓ HTTP (libcurl) at startup</div>
+
+    <!-- Data Layer -->
+    <div style="background:#1a2a1a;border:1px solid #2d5a2d;border-radius:6px;padding:10px;margin-bottom:6px">
+      <div style="color:#4caf50;font-weight:bold;margin-bottom:6px">DATA LAYER</div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1;background:#0d1f0d;border-radius:4px;padding:6px;font-size:11px;color:#ccc">WorldBankFetcher<br><span style="color:#666">libcurl + nlohmann/json<br>195 countries × 9 params</span></div>
+        <div style="flex:1;background:#0d1f0d;border-radius:4px;padding:6px;font-size:11px;color:#ccc">GeoJSONParser<br><span style="color:#666">Country boundary polygons<br>→ VBO upload</span></div>
+        <div style="flex:1;background:#0d1f0d;border-radius:4px;padding:6px;font-size:11px;color:#ccc">CountryDataStore<br><span style="color:#666">In-memory state<br>seed JSON fallback</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;color:#555;margin-bottom:4px">↓ initial params &nbsp;&nbsp; ↑ state updates</div>
+
+    <!-- Sim Layer -->
+    <div style="background:#1a1a2e;border:1px solid #3a3a7e;border-radius:6px;padding:10px;margin-bottom:6px">
+      <div style="color:#7986cb;font-weight:bold;margin-bottom:6px">SIMULATION ENGINE</div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:2;background:#0d0d1f;border-radius:4px;padding:6px;font-size:11px;color:#ccc">GlobalODEEngine<br><span style="color:#666">195 countries × logistic ODE<br>dN/dt = (b−d+m)·N·(1−N/K)<br>Ticks every sim-step</span></div>
+        <div style="flex:2;background:#0d0d1f;border-radius:4px;padding:6px;font-size:11px;color:#ccc">CountryPDESolver<br><span style="color:#666">Full SDS: McKendrick-Von Foerster<br>Eigen sparse matrix<br>Age × Stratum × District grid</span></div>
+        <div style="flex:1;background:#0d0d1f;border-radius:4px;padding:6px;font-size:11px;color:#ccc">ShockSystem<br><span style="color:#666">Poisson jumps<br>pandemic / conflict<br>/ policy</span></div>
+        <div style="flex:1;background:#0d0d1f;border-radius:4px;padding:6px;font-size:11px;color:#ccc">SimClock<br><span style="color:#666">1x–100x<br>play/pause<br>year tick</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;color:#555;margin-bottom:4px">↓ per-country color (growth rate) &nbsp;&nbsp; ↓ drill-down state</div>
+
+    <!-- Renderer + UI split -->
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <div style="flex:1;background:#2a1a0d;border:1px solid #7e5a1a;border-radius:6px;padding:10px">
+        <div style="color:#ff9800;font-weight:bold;margin-bottom:6px">RENDERER (OpenGL)</div>
+        <div style="font-size:11px;color:#ccc;display:flex;flex-direction:column;gap:4px">
+          <div style="background:#1a0d00;border-radius:4px;padding:5px">GlobeRenderer<br><span style="color:#666">Sphere mesh, Blue Marble tex<br>heatmap shader (growth→color)</span></div>
+          <div style="background:#1a0d00;border-radius:4px;padding:5px">CountryHighlighter<br><span style="color:#666">Ray-sphere-polygon picking<br>country outline glow</span></div>
+          <div style="background:#1a0d00;border-radius:4px;padding:5px">ShaderManager<br><span style="color:#666">GLSL compile/link<br>globe.vert + heatmap.frag</span></div>
+        </div>
+      </div>
+      <div style="flex:1;background:#1a0d2a;border:1px solid #5a1a7e;border-radius:6px;padding:10px">
+        <div style="color:#ce93d8;font-weight:bold;margin-bottom:6px">UI LAYER (ImGui)</div>
+        <div style="font-size:11px;color:#ccc;display:flex;flex-direction:column;gap:4px">
+          <div style="background:#0d001a;border-radius:4px;padding:5px">GlobalStatsPanel<br><span style="color:#666">World pop, year, speed</span></div>
+          <div style="background:#0d001a;border-radius:4px;padding:5px">CountryDetailPanel<br><span style="color:#666">Age pyramid, strata bars<br>district heatmap, param sliders</span></div>
+          <div style="background:#0d001a;border-radius:4px;padding:5px">TimeControls + ShockPanel<br><span style="color:#666">Play/pause, scrubber<br>inject events</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;color:#555;margin-bottom:4px">↑ all layers orchestrated by</div>
+
+    <!-- App -->
+    <div style="background:#1f1a0d;border:1px solid #7e6a1a;border-radius:6px;padding:8px;text-align:center">
+      <span style="color:#ffd54f;font-weight:bold">APP (main.cpp)</span>
+      <span style="color:#666;font-size:11px;margin-left:12px">GLFW window → OpenGL context → main loop: [tick sim] → [render globe] → [render ImGui] → swap</span>
+    </div>
+
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:16px">Does this architecture look right? Confirm in the terminal or request changes.</p>

@@ -1,0 +1,62 @@
+<h2>Design — Section 3: File Structure</h2>
+<p class="subtitle">Clean module boundaries — sim engine has zero dependency on renderer.</p>
+
+<div class="mockup">
+  <div class="mockup-header">Project Layout</div>
+  <div class="mockup-body" style="font-family:monospace;font-size:11px;background:#0d1117;color:#c9d1d9;padding:14px;line-height:1.7">
+    <div><span style="color:#ffa657">Simulation/</span></div>
+    <div style="padding-left:16px">
+      <div><span style="color:#58a6ff">CMakeLists.txt</span>              <span style="color:#8b949e"># top-level build</span></div>
+      <div><span style="color:#58a6ff">src/</span></div>
+      <div style="padding-left:16px">
+        <div><span style="color:#79c0ff">main.cpp</span>                   <span style="color:#8b949e"># GLFW init, main loop</span></div>
+        <div><span style="color:#58a6ff">app/</span></div>
+        <div style="padding-left:16px"><span style="color:#79c0ff">App.{cpp,h}</span>              <span style="color:#8b949e"># orchestrates all layers</span></div>
+        <div><span style="color:#58a6ff">sim/</span></div>
+        <div style="padding-left:16px">
+          <div><span style="color:#79c0ff">CountryState.h</span>           <span style="color:#8b949e"># struct definition</span></div>
+          <div><span style="color:#79c0ff">GlobalODEEngine.{cpp,h}</span>  <span style="color:#8b949e"># 195-country logistic ODE</span></div>
+          <div><span style="color:#79c0ff">CountryPDESolver.{cpp,h}</span> <span style="color:#8b949e"># SDS PDE (Eigen)</span></div>
+          <div><span style="color:#79c0ff">ShockSystem.{cpp,h}</span>      <span style="color:#8b949e"># Poisson jump events</span></div>
+          <div><span style="color:#79c0ff">SimClock.{cpp,h}</span>         <span style="color:#8b949e"># speed/pause/year</span></div>
+        </div>
+        <div><span style="color:#58a6ff">data/</span></div>
+        <div style="padding-left:16px">
+          <div><span style="color:#79c0ff">WorldBankFetcher.{cpp,h}</span> <span style="color:#8b949e"># libcurl + JSON</span></div>
+          <div><span style="color:#79c0ff">GeoJSONParser.{cpp,h}</span>    <span style="color:#8b949e"># boundary polygons</span></div>
+          <div><span style="color:#79c0ff">CountryDataStore.{cpp,h}</span> <span style="color:#8b949e"># in-memory store</span></div>
+        </div>
+        <div><span style="color:#58a6ff">renderer/</span></div>
+        <div style="padding-left:16px">
+          <div><span style="color:#79c0ff">GlobeRenderer.{cpp,h}</span>   <span style="color:#8b949e"># sphere + texture + heatmap</span></div>
+          <div><span style="color:#79c0ff">CountryHighlighter.{cpp,h}</span> <span style="color:#8b949e"># ray picking + outline glow</span></div>
+          <div><span style="color:#79c0ff">ShaderManager.{cpp,h}</span>   <span style="color:#8b949e"># GLSL compile/link</span></div>
+        </div>
+        <div><span style="color:#58a6ff">ui/</span></div>
+        <div style="padding-left:16px">
+          <div><span style="color:#79c0ff">GlobalStatsPanel.{cpp,h}</span>  <span style="color:#8b949e"># world pop, year</span></div>
+          <div><span style="color:#79c0ff">CountryDetailPanel.{cpp,h}</span> <span style="color:#8b949e"># age pyramid, sliders</span></div>
+          <div><span style="color:#79c0ff">TimeControls.{cpp,h}</span>      <span style="color:#8b949e"># play/pause/speed</span></div>
+          <div><span style="color:#79c0ff">ShockPanel.{cpp,h}</span>        <span style="color:#8b949e"># event injection</span></div>
+        </div>
+        <div><span style="color:#58a6ff">shaders/</span></div>
+        <div style="padding-left:16px">
+          <div><span style="color:#79c0ff">globe.vert / globe.frag</span>  <span style="color:#8b949e"># base earth rendering</span></div>
+          <div><span style="color:#79c0ff">heatmap.frag</span>             <span style="color:#8b949e"># growth rate → color</span></div>
+          <div><span style="color:#79c0ff">outline.vert / outline.frag</span> <span style="color:#8b949e"># country highlight</span></div>
+        </div>
+      </div>
+      <div><span style="color:#58a6ff">assets/</span></div>
+      <div style="padding-left:16px"><span style="color:#79c0ff">earth_8k.jpg</span>               <span style="color:#8b949e"># NASA Blue Marble texture</span></div>
+      <div><span style="color:#58a6ff">data/</span></div>
+      <div style="padding-left:16px"><span style="color:#79c0ff">countries_seed.json</span>        <span style="color:#8b949e"># offline fallback (2024 values)</span></div>
+      <div><span style="color:#58a6ff">third_party/</span></div>
+      <div style="padding-left:16px">
+        <div><span style="color:#79c0ff">glfw/</span> · <span style="color:#79c0ff">glad/</span> · <span style="color:#79c0ff">imgui/</span> · <span style="color:#79c0ff">eigen/</span> · <span style="color:#79c0ff">nlohmann/</span> · <span style="color:#79c0ff">stb/</span></div>
+        <div style="color:#8b949e"># all vendored as git submodules or FetchContent</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:16px">All good? I'll write the spec doc and move to implementation planning.</p>

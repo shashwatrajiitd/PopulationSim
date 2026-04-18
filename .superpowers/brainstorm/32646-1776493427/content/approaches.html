@@ -1,0 +1,54 @@
+<h2>3 Architectural Approaches</h2>
+<p class="subtitle">All use OpenGL on macOS, CMake build, live World Bank API, and the layered ODE+PDE math model.</p>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>GLFW + OpenGL + ImGui</h3>
+      <p><strong>Stack:</strong> GLFW (window/input) · OpenGL 3.3 + GLAD (rendering) · ImGui (UI panels) · nlohmann/json (API data) · libcurl (HTTP)</p>
+      <p><strong>Globe:</strong> Sphere mesh with texture, country boundaries as line strips, heat-map color per country driven by ODE state.</p>
+      <p><strong>Drill-down:</strong> ImGui dockable panel — age pyramid bar chart, stratum pie, district map, parameter sliders, PDE solver output.</p>
+      <p><strong>Why pick this:</strong> Industry standard for C++ scientific viz. ImGui gives you free UI, easy sliders/controls. Most tutorials and examples exist for this exact stack.</p>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>Pros</h4><ul><li>Huge ecosystem</li><li>ImGui = free controls</li><li>Easy to extend</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Manual OpenGL setup</li><li>Globe texture mapping is non-trivial</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>SDL2 + OpenGL + Dear ImGui</h3>
+      <p><strong>Stack:</strong> SDL2 (window/input/audio) · OpenGL 3.3 + GLAD · ImGui (SDL2 backend) · nlohmann/json · libcurl</p>
+      <p><strong>Globe:</strong> Same OpenGL sphere, but SDL2 handles the window lifecycle and event loop — slightly more batteries-included than GLFW.</p>
+      <p><strong>Drill-down:</strong> Same ImGui panels as Option A. SDL2 adds audio support so you could add ambient simulation sound.</p>
+      <p><strong>Why pick this:</strong> SDL2 is slightly more capable than GLFW (audio, gamepad, clipboard). Functionally very similar to A for this use case.</p>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>Pros</h4><ul><li>More features than GLFW</li><li>Battle-tested</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Heavier than needed</li><li>Audio unused here</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C ⭐ Recommended</div>
+    <div class="content">
+      <h3>GLFW + OpenGL + ImGui + Eigen</h3>
+      <p><strong>Stack:</strong> GLFW · OpenGL 3.3 + GLAD · ImGui · <strong>Eigen</strong> (matrix math for PDE) · nlohmann/json · libcurl</p>
+      <p><strong>Globe:</strong> Earth sphere with NASA Blue Marble texture, country polygons from GeoJSON, heat-map shader per country updated by ODE engine each sim tick.</p>
+      <p><strong>Drill-down:</strong> ImGui panel with age-pyramid chart, socio-economic strata bars, PDE spatial grid mini-map (district heatmap), real-time parameter sliders (birth rate, death rate, migration, SES mobility, shock events), time scrubber.</p>
+      <p><strong>Eigen adds:</strong> Efficient sparse matrix ops for the PDE age-space solver and Leslie matrix for cohort stepping. Essential for the SDS math layer.</p>
+      <p><strong>Why this is best:</strong> Same proven GLFW+ImGui base as A, but Eigen makes the SDS math tractable and performant. This is the stack serious scientific C++ sims use.</p>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>Pros</h4><ul><li>Eigen = SDS math just works</li><li>Best perf for PDE solver</li><li>Modular — sim engine separate from renderer</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Eigen is header-only but large</li><li>Most complex of the 3</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:16px">Click your preferred approach, then confirm in the terminal. ⭐ C is recommended.</p>

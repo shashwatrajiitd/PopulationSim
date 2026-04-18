@@ -1,0 +1,90 @@
+<h2>What's the visualization target for this simulator?</h2>
+<p class="subtitle">This choice shapes the entire C++ architecture — pick the style that matches your vision.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="terminal" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d1117;color:#39d353;font-family:monospace;font-size:12px;padding:16px;min-height:180px;overflow:hidden">
+      <div style="color:#58a6ff;margin-bottom:6px">== Population Simulator v1.0 ==</div>
+      <div>Region: India | Year: 2045</div>
+      <div>──────────────────────────</div>
+      <div>Population:   <span style="color:#39d353">1,842,003,211</span></div>
+      <div>Birth rate:   <span style="color:#39d353">16.2/1000</span></div>
+      <div>Death rate:   <span style="color:#39d353">7.1/1000</span></div>
+      <div>Growth rate:  <span style="color:#f0883e">+0.91%</span></div>
+      <div style="margin-top:8px;color:#8b949e">Age Pyramid (2045):</div>
+      <div style="color:#58a6ff">80+ |██ </div>
+      <div style="color:#58a6ff">60+ |█████ </div>
+      <div style="color:#58a6ff">40+ |████████ </div>
+      <div style="color:#58a6ff">20+ |██████████ </div>
+      <div style="color:#58a6ff">00+ |████████████</div>
+      <div style="margin-top:8px;color:#8b949e">[SPACE] pause | [+/-] speed | [Q] quit</div>
+    </div>
+    <div class="card-body">
+      <h3>A — Terminal / TUI</h3>
+      <p>ASCII/ANSI text rendering with ncurses or raw terminal. Lightweight, portable, zero dependencies.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="2d-window" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#1a1a2e;padding:10px;min-height:180px;position:relative;overflow:hidden">
+      <div style="background:#16213e;border-radius:4px;padding:6px;margin-bottom:6px;color:#eee;font-size:11px;font-family:monospace">
+        <span style="color:#00d4ff">Population Dynamics Simulator</span>
+        <span style="float:right;color:#888">Year: 2045  Speed: 5x</span>
+      </div>
+      <!-- Map mockup -->
+      <div style="display:flex;gap:8px">
+        <div style="flex:1;background:#0f3460;border-radius:4px;min-height:120px;position:relative;overflow:hidden">
+          <!-- Country blobs -->
+          <div style="position:absolute;top:15px;left:20px;width:60px;height:40px;background:rgba(255,100,100,0.7);border-radius:8px;font-size:9px;color:#fff;display:flex;align-items:center;justify-content:center">India<br>1.84B</div>
+          <div style="position:absolute;top:10px;left:90px;width:50px;height:55px;background:rgba(255,180,50,0.7);border-radius:6px;font-size:9px;color:#fff;display:flex;align-items:center;justify-content:center">China<br>1.3B</div>
+          <div style="position:absolute;top:40px;left:160px;width:30px;height:20px;background:rgba(100,255,100,0.6);border-radius:4px;font-size:8px;color:#fff;display:flex;align-items:center;justify-content:center">USA</div>
+          <!-- Heat legend -->
+          <div style="position:absolute;bottom:4px;left:4px;font-size:8px;color:#aaa">
+            <span style="background:linear-gradient(to right,#001f7a,red);width:40px;height:6px;display:inline-block;vertical-align:middle"></span> Pop density
+          </div>
+        </div>
+        <!-- Right panel -->
+        <div style="width:80px;font-size:9px;color:#ccc;font-family:monospace">
+          <div style="color:#00d4ff;margin-bottom:4px">Controls</div>
+          <div>▶ Playing</div>
+          <div>Speed: ██░░</div>
+          <div style="margin-top:6px;color:#00d4ff">Stats</div>
+          <div>World: 9.1B</div>
+          <div>Growth: +0.5%</div>
+          <div>TFR: 2.1</div>
+          <div style="margin-top:6px;color:#00d4ff">Strata</div>
+          <div>Urban: 62%</div>
+          <div>Rural: 38%</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — 2D Window (SDL2/SFML)</h3>
+      <p>Native window with colored world map, heat-map density overlay, real-time charts, and mouse interaction. Most common choice for this type of sim.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="3d-globe" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:radial-gradient(circle at 40% 40%, #0a2a6e, #000);min-height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+      <!-- Globe illusion -->
+      <div style="width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #3a7bd5, #0a1628);box-shadow:0 0 30px rgba(58,123,213,0.5);position:relative;overflow:hidden">
+        <!-- Landmasses -->
+        <div style="position:absolute;top:30px;left:20px;width:35px;height:25px;background:rgba(60,180,60,0.7);border-radius:50% 30% 40% 20%"></div>
+        <div style="position:absolute;top:25px;left:60px;width:28px;height:40px;background:rgba(60,180,60,0.7);border-radius:20% 40% 30% 50%"></div>
+        <div style="position:absolute;top:60px;left:40px;width:20px;height:15px;background:rgba(60,180,60,0.6);border-radius:40%"></div>
+        <!-- Population dots -->
+        <div style="position:absolute;top:32px;left:65px;width:6px;height:6px;background:#ff4444;border-radius:50%;box-shadow:0 0 4px #ff0000"></div>
+        <div style="position:absolute;top:28px;left:28px;width:5px;height:5px;background:#ff6600;border-radius:50%;box-shadow:0 0 3px #ff6600"></div>
+      </div>
+      <div style="position:absolute;bottom:8px;right:8px;font-size:10px;color:#58a6ff;font-family:monospace">OpenGL / 3D</div>
+    </div>
+    <div class="card-body">
+      <h3>C — 3D Globe (OpenGL)</h3>
+      <p>Rotating 3D Earth with glowing population density, animated migration flows. Most impressive visually, significantly more complex to build.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:20px">Click your preferred visualization style, then confirm in the terminal.</p>
